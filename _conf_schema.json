@@ -1,0 +1,8 @@
+{
+  "owner": {
+    "description": "本人账号",
+    "type": "string",
+    "default": "",
+    "hint": "只有一个管理员可留空。否则填本人 QQ 号，官方机器人填本人私聊用户 ID。"
+  }
+}
