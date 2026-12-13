@@ -217,7 +217,8 @@ class Preview:
 
 
 class Earth:
-    def __init__(self, folder):
+    def __init__(self, folder, *, local_only=False):
+        self.local_only = local_only
         self.folder = Path(folder)
         self.file = self.folder / "binding.json"
         self.lock = threading.Lock()
@@ -283,6 +284,8 @@ class Earth:
         if text == "帮助":
             return HELP
         key = self.load(identity)
+        if self.local_only and SECRET.search(text):
+            return "聊天不接受连接码，请勿重发。请让误发的码过期，拒绝陌生申请，再发「地球 连接」。"
         if SECRET.search(text):
             match = PAIR.fullmatch(text)
             require(not model and not translate and match, "仅接受从 App 复制的完整连接句，请单独发送。")
@@ -297,6 +300,8 @@ class Earth:
             except OSError:
                 return "保存失败，请在 App 拒绝这次连接，检查数据目录权限。"
             return f"等你在 App 允许。只接受名字完全相同的「{name}」，不一致请拒绝。再发「地球 状态」。"
+        if self.local_only and not key:
+            return "尚未连接。请发「地球 连接」，在机器人本机完成绑定。不要在 QQ 发连接码。"
         require(key, "尚未连接。请从 App 设置 → 连接的机器人 → 连接，复制整句单独私聊发来。")
         if translate:
             text = translate(text)

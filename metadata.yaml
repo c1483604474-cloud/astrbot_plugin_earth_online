@@ -1,7 +1,7 @@
 name: astrbot_plugin_earth_online
 display_name: 地球Online
 desc: 个人 QQ 私聊连接地球Online，查日程、送任务和管理契约。发「地球 帮助」开始。
-version: v1.0.0
+version: "v1.1.0"
 author: 地球Online
 support_platforms: [aiocqhttp, qq_official, qq_official_webhook]
 astrbot_version: ">=4.30,<5"
